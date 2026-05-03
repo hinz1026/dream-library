@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-deep-purple: #2D1B4E;
+  --color-midnight-blue: #0D1B3E;
+  --color-dark-teal: #0D2D2A;
+  --color-indigo: #1A1A4E;
+  --color-burgundy: #3D0C11;
+  --color-emerald: #0D2D1A;
+  --color-dark-amber: #2D1900;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: #03040A;
+  color: #e8e0d0;
+  font-family: 'Nanum Myeongjo', 'Noto Serif KR', Georgia, serif;
+  overflow-x: hidden;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50%       { opacity: 0.9; }
+}
+
+@keyframes bookFall {
+  0%   { transform: translateY(0) rotate(0deg);      opacity: 1; }
+  20%  { transform: translateY(-18px) rotate(-4deg); opacity: 1; }
+  100% { transform: translateY(130vh) rotate(-50deg); opacity: 0; }
+}
+
+.book-falling {
+  animation: bookFall 0.8s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.shelf-scene {
+  perspective: 900px;
+  perspective-origin: 50% 40%;
+}
+
+.book-3d {
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.book-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 4, 10, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.page-flip-wrapper {
+  perspective: 1200px;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0b14; }
+::-webkit-scrollbar-thumb { background: #2a2040; border-radius: 3px; }
+
+::selection { background: rgba(120, 80, 200, 0.35); }
+
+textarea, input {
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  outline: none;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #1a1030 25%, #2d1b4e 50%, #1a1030 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
